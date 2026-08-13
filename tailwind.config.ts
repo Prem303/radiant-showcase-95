@@ -19,6 +19,11 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				sans: ['Outfit', 'system-ui', 'sans-serif'],
+				display: ['Syne', 'Outfit', 'system-ui', 'sans-serif'],
+				mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -71,20 +76,44 @@ export default {
 			},
 			keyframes: {
 				'accordion-down': {
-					from: {
-						height: '0'
-					},
-					to: {
-						height: 'var(--radix-accordion-content-height)'
-					}
+					from: { height: '0' },
+					to: { height: 'var(--radix-accordion-content-height)' }
 				},
 				'accordion-up': {
-					from: {
-						height: 'var(--radix-accordion-content-height)'
+					from: { height: 'var(--radix-accordion-content-height)' },
+					to: { height: '0' }
+				},
+				float: {
+					'0%, 100%': { transform: 'translateY(0px)' },
+					'50%': { transform: 'translateY(-20px)' }
+				},
+				fadeInUp: {
+					from: { opacity: '0', transform: 'translateY(30px)' },
+					to: { opacity: '1', transform: 'translateY(0)' }
+				},
+				pulseGlow: {
+					'0%, 100%': {
+						boxShadow: '0 0 20px hsl(187 85% 52% / 0.25), 0 0 40px hsl(187 85% 52% / 0.15)'
 					},
-					to: {
-						height: '0'
+					'50%': {
+						boxShadow: '0 0 30px hsl(187 85% 52% / 0.4), 0 0 60px hsl(187 85% 52% / 0.25)'
 					}
+				},
+				slideInRight: {
+					from: { opacity: '0', transform: 'translateX(40px)' },
+					to: { opacity: '1', transform: 'translateX(0)' }
+				},
+				slideInLeft: {
+					from: { opacity: '0', transform: 'translateX(-40px)' },
+					to: { opacity: '1', transform: 'translateX(0)' }
+				},
+				bounceSoft: {
+					'0%, 100%': { transform: 'translateY(0)' },
+					'50%': { transform: 'translateY(-10px)' }
+				},
+				fadeScaleIn: {
+					from: { opacity: '0', transform: 'scale(0.9)' },
+					to: { opacity: '1', transform: 'scale(1)' }
 				}
 			},
 			animation: {
@@ -94,7 +123,13 @@ export default {
 				'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
 				'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
 				'slide-in-right': 'slideInRight 0.6s ease-out',
-				'slide-in-left': 'slideInLeft 0.6s ease-out'
+				'slide-in-left': 'slideInLeft 0.6s ease-out',
+				'bounce-soft': 'bounceSoft 2.4s ease-in-out infinite',
+				'fade-scale-in': 'fadeScaleIn 0.6s ease-out forwards'
+			},
+			transitionTimingFunction: {
+				'out-expo': 'cubic-bezier(0.22, 1, 0.36, 1)',
+				'spring': 'cubic-bezier(0.34, 1.56, 0.64, 1)'
 			}
 		}
 	},

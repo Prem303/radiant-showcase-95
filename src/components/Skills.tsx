@@ -1,181 +1,173 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Code, Palette, Server, Settings, ChevronLeft, ChevronRight } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import Reveal from "@/components/Reveal";
+import TiltCard from "@/components/TiltCard";
 
 const Skills = () => {
-  const skillCategories = [
+  const stacks = [
     {
-      title: "React & React Native",
-      icon: <Code className="h-6 w-6" />,
-      skills: [
-        "React Native (Expo & CLI)",
-        "TypeScript",
+      title: "Languages",
+      items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3"],
+    },
+    {
+      title: "Web & Mobile",
+      items: [
+        "React.js",
+        "React Native CLI",
+        "Redux Toolkit",
+        "RTK Query",
+        "Context API",
+        "Redux Persist",
         "React Navigation",
-        "Context & custom hooks",
-        "Performance Optimization",
-        "Styling (Styled-Components / Tailwind)",
-        "Metro bundler & build tooling"
       ],
-      gradient: "from-cyan-500 to-blue-600"
     },
     {
-      title: "Frontend Development",
-      icon: <Code className="h-6 w-6" />,
-      skills: ["HTML", "CSS", "JavaScript (ES6+)", "React.js", "React Native", "Responsive Design", "UI/UX Principles"],
-      gradient: "from-blue-500 to-cyan-500"
+      title: "UI Systems",
+      items: [
+        "Material UI (MUI)",
+        "React Native Paper",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Responsive Design",
+        "React Hook Form",
+        "Yup",
+        "Zod",
+      ],
     },
     {
-      title: "State Management & APIs",
-      icon: <Server className="h-6 w-6" />,
-      skills: ["Redux", "Context API", "REST API Integration", "Axios", "AsyncStorage", "Real-time Data Sync"],
-      gradient: "from-green-500 to-emerald-500"
+      title: "APIs & Authentication",
+      items: [
+        "REST APIs",
+        "Axios",
+        "Fetch API",
+        "JWT Authentication",
+        "Role-Based Access Control (RBAC)",
+        "Authorization",
+        "API Integration",
+        "Error Handling",
+      ],
     },
     {
-      title: "Development Tools",
-      icon: <Settings className="h-6 w-6" />,
-      skills: ["Git", "npm/yarn", "Webpack", "Vite", "Browser DevTools", "Jest", "Testing", "Build Tools"],
-      gradient: "from-purple-500 to-indigo-500"
+      title: "Performance",
+      items: [
+        "Lazy Loading",
+        "Code Splitting",
+        "Memoization",
+        "Debouncing & Throttling",
+        "Image Optimization",
+        "Bundle Optimization",
+        "Caching",
+        "React Performance Optimization",
+      ],
     },
     {
-      title: "Design & Accessibility",
-      icon: <Palette className="h-6 w-6" />,
-      skills: ["Accessibility", "Canva", "Problem-solving", "Communication", "Teamwork", "Figma"],
-      gradient: "from-pink-500 to-rose-500"
-    }
+      title: "Testing & Debugging",
+      items: [
+        "Chrome DevTools",
+        "React Developer Tools",
+        "Postman",
+        "API Debugging",
+        "Console/Network Debugging",
+      ],
+    },
+    {
+      title: "Build & Development Tools",
+      items: ["Vite", "npm", "Node.js", "Git", "GitHub", "VS Code", "ESLint", "Prettier"],
+    },
+    {
+      title: "Deployment & Cloud",
+      items: [
+        "Vercel",
+        "Netlify",
+        "AWS S3",
+        "Nginx",
+        "Docker",
+        "Environment Variables",
+        "CI/CD basics",
+      ],
+    },
+    {
+      title: "Backend Knowledge",
+      items: ["Core Java", "Spring Boot", "Django", "PostgreSQL", "SQL", "Microservices basics"],
+    },
+    {
+      title: "Mobile Development",
+      items: [
+        "React Native CLI",
+        "Android Studio",
+        "Gradle",
+        "APK/AAB Builds",
+        "Expo / EAS basics",
+        "Native Android configuration",
+      ],
+    },
   ];
 
-  const [index, setIndex] = useState(0);
-  const [isFlipping, setIsFlipping] = useState(false);
-  const [dir, setDir] = useState<"next" | "prev">("next");
-  const total = skillCategories.length;
-  const flipTimeout = useRef<number | null>(null);
-
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") goNext();
-      if (e.key === "ArrowLeft") goPrev();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [index]);
-
-  const goNext = () => {
-    if (isFlipping) return;
-    setDir("next");
-    setIsFlipping(true);
-    if (flipTimeout.current) window.clearTimeout(flipTimeout.current);
-    flipTimeout.current = window.setTimeout(() => {
-      setIndex((i) => (i + 1) % total);
-      setIsFlipping(false);
-    }, 420);
-  };
-
-  const goPrev = () => {
-    if (isFlipping) return;
-    setDir("prev");
-    setIsFlipping(true);
-    if (flipTimeout.current) window.clearTimeout(flipTimeout.current);
-    flipTimeout.current = window.setTimeout(() => {
-      setIndex((i) => (i - 1 + total) % total);
-      setIsFlipping(false);
-    }, 420);
-  };
+  const spotlight = [
+    "React.js",
+    "React Native",
+    "TypeScript",
+    "Redux Toolkit",
+    "RTK Query",
+    "Material UI",
+    "JWT / RBAC",
+    "Vite",
+  ];
 
   return (
-    <section className="py-20 px-6 relative overflow-hidden">
-      {/* 3D Floating 10 Elements */}
-      <div className="absolute top-10 left-10 w-20 h-20 rounded-full bg-primary/20 floating-animation glow-effect"></div>
-      <div className="absolute bottom-10 right-10 w-24 h-24 rounded-full bg-accent/20 floating-animation perspective-3d" style={{ animationDelay: '1.5s' }}></div>
-      <div className="absolute top-1/2 left-24 w-16 h-16 rounded-full bg-secondary/20 floating-animation rotate-3d" style={{ animationDelay: '3s' }}></div>
-      <div className="absolute top-1/4 right-24 w-14 h-14 rounded-full bg-muted/30 floating-animation" style={{ animationDelay: '2s' }}></div>
-      <div className="absolute bottom-1/4 left-1/2 w-12 h-12 rounded-full bg-primary/10 floating-animation" style={{ animationDelay: '2.7s' }}></div>
-      {/* Extra 5 floating elements for a total of 10 */}
-      <div className="absolute top-32 right-1/3 w-16 h-16 rounded-full bg-accent/30 floating-animation" style={{ animationDelay: '1.2s' }}></div>
-      <div className="absolute bottom-24 left-1/4 w-14 h-14 rounded-full bg-secondary/30 floating-animation" style={{ animationDelay: '2.2s' }}></div>
-      <div className="absolute top-1/3 left-1/2 w-10 h-10 rounded-full bg-primary/30 floating-animation" style={{ animationDelay: '3.2s' }}></div>
-      <div className="absolute bottom-1/3 right-1/2 w-12 h-12 rounded-full bg-muted/40 floating-animation" style={{ animationDelay: '1.8s' }}></div>
-      <div className="absolute top-1/2 right-20 w-10 h-10 rounded-full bg-accent/10 floating-animation" style={{ animationDelay: '2.5s' }}></div>
+    <section id="skills" className="py-24 px-6 relative overflow-hidden section-mesh">
+      <div className="absolute inset-0 grid-overlay opacity-40 pointer-events-none" />
+      <div className="absolute left-1/2 top-0 -translate-x-1/2 w-[60vw] h-40 bg-primary/10 blur-[80px]" />
 
-      <div className="container mx-auto">
-        <div className="text-center mb-8">
-          <h2 className="text-4xl md:text-5xl font-bold">
-            <span className="gradient-text">Skills & Expertise</span>
-          </h2>
-          <p className="text-foreground/80 max-w-2xl mx-auto mt-4">Flip through the notebook to explore different skill sets. Use arrow keys or the buttons to navigate.</p>
-        </div>
-
-        <div className="max-w-3xl mx-auto">
-          <div className="notebook relative mx-auto">
-            <div className="notebook-spine" />
-
-            <div className={`page-container ${isFlipping ? (dir === "next" ? "flip-next" : "flip-prev") : ""}`}>
-              <div className="page-pair flex gap-6 items-stretch">
-                {/* Left page */}
-                <div className="page left-page bg-card/80 shadow-lg">
-                  <div className="page-header flex items-center justify-between px-5 py-4 border-b border-primary/10">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-md bg-gradient-to-r ${skillCategories[index].gradient} flex items-center justify-center text-white`}>{skillCategories[index].icon}</div>
-                      <h3 className="text-lg font-semibold">{skillCategories[index].title}</h3>
-                    </div>
-                    <div className="text-sm text-foreground/60">{index + 1} / {total}</div>
-                  </div>
-
-                  <div className="page-body p-5">
-                    <div className="mb-3 text-sm text-foreground/80 leading-relaxed">Core skills and tools I use in this area.</div>
-                    <div className="flex flex-wrap gap-2">
-                      {skillCategories[index].skills.map((skill, sIdx) => (
-                        <Badge key={sIdx} variant="secondary" className="cursor-default py-1 px-2 text-sm">
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="page-footer flex items-center justify-between px-5 py-3 border-t border-primary/10">
-                    <div className="text-sm text-foreground/70">Left</div>
-                    <div />
-                  </div>
-                </div>
-
-                {/* Right page */}
-                <div className="page right-page bg-card/80 shadow-lg">
-                  <div className="page-header flex items-center justify-between px-5 py-4 border-b border-primary/10">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-10 h-10 rounded-md bg-gradient-to-r ${skillCategories[(index + 1) % total].gradient} flex items-center justify-center text-white`}>{skillCategories[(index + 1) % total].icon}</div>
-                      <h3 className="text-lg font-semibold">{skillCategories[(index + 1) % total].title}</h3>
-                    </div>
-                    <div className="text-sm text-foreground/60">{((index + 1) % total) + 1} / {total}</div>
-                  </div>
-
-                  <div className="page-body p-5">
-                    <div className="mb-3 text-sm text-foreground/80 leading-relaxed">Core skills and tools I use in this area.</div>
-                    <div className="flex flex-wrap gap-2">
-                      {skillCategories[(index + 1) % total].skills.map((skill, sIdx) => (
-                        <Badge key={sIdx} variant="secondary" className="cursor-default py-1 px-2 text-sm">
-                          {skill}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="page-footer flex items-center justify-between px-5 py-3 border-t border-primary/10">
-                    <button onClick={goPrev} aria-label="Previous" className="flex items-center gap-2 text-sm text-foreground/80 hover:text-primary smooth-transition">
-                      <ChevronLeft className="w-4 h-4" /> Prev
-                    </button>
-
-                    <div className="flex items-center gap-2">
-                      <div className="text-sm text-foreground/70">Notebook</div>
-                    </div>
-
-                    <button onClick={goNext} aria-label="Next" className="flex items-center gap-2 text-sm text-foreground/80 hover:text-primary smooth-transition">
-                      Next <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <div className="container mx-auto relative z-10">
+        <Reveal variant="blur">
+          <div className="text-center mb-12 max-w-2xl mx-auto">
+            <p className="section-kicker">Toolkit</p>
+            <h2 className="section-heading text-4xl md:text-5xl font-bold">
+              <span className="gradient-text">Skills & craft</span>
+            </h2>
+            <p className="text-foreground/70 mt-4">
+              Full stack of languages, frameworks, tooling, and delivery skills I use to ship web & mobile products.
+            </p>
           </div>
+        </Reveal>
+
+        <Reveal variant="up" className="mb-10">
+          <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
+            {spotlight.map((skill, i) => (
+              <span
+                key={skill}
+                className="skill-orb font-mono text-sm px-4 py-2 rounded-full border border-primary/35 bg-primary/10 text-primary"
+                style={{ animationDelay: `${i * 0.12}s` }}
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 max-w-7xl mx-auto">
+          {stacks.map((stack, index) => (
+            <Reveal key={stack.title} variant="up" delay={index * 50} className="h-full">
+              <TiltCard className="h-full" maxTilt={6}>
+                <div className="card-futuristic holo-edge rounded-2xl p-6 h-full group">
+                  <div className="flex items-center justify-between mb-5 gap-3">
+                    <h3 className="font-display font-semibold text-lg leading-tight">{stack.title}</h3>
+                    <span className="w-2 h-2 rounded-full bg-primary shadow-[0_0_12px_hsl(var(--primary))] group-hover:scale-150 transition-transform shrink-0" />
+                  </div>
+                  <ul className="space-y-2.5">
+                    {stack.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-3 text-sm text-foreground/75 hover:text-foreground transition-colors"
+                      >
+                        <span className="mt-1.5 w-1 h-1 rounded-full bg-primary/80 shrink-0" />
+                        <span className="font-mono text-[13px] leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </TiltCard>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

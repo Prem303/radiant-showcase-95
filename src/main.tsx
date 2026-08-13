@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')!).render(
       attribute="class"
       defaultTheme="dark"
       enableSystem
-      disableTransitionOnChange
+      themes={["light", "dark", "system"]}
     >
       <App />
     </ThemeProvider>

@@ -1,86 +1,95 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { GraduationCap, Calendar, MapPin } from "lucide-react";
+import { GraduationCap, Calendar, MapPin, Award } from "lucide-react";
+import Reveal from "@/components/Reveal";
+import TiltCard from "@/components/TiltCard";
 
 const Education = () => {
   const education = [
     {
-      degree: "Bachelor of Technology",
-      institution: "RISE KRISHNA SAI Prakasam Group of Institutions",
-      location: "NH-5, Valluru, Ongole, Andhra Pradesh 523372",
-      year: "2023",
-      grade: "6",
+      degree: "B.Tech, Mechanical Engineering",
+      institution: "Rise Krishna Sai Prakasam Group of Institutions",
+      location: "Ongole, Andhra Pradesh",
+      year: "2020 – 2023",
+      grade: "CGPA 6.4",
       type: "Undergraduate",
-      gradient: "from-blue-500 to-indigo-500"
     },
     {
-      degree: "Diploma",
-      institution: "PACE Institute of Technology and Sciences",
-      location: "College in Vallur, Andhra Pradesh",
-      year: "2020",
-      grade: "7",
+      degree: "Diploma, Mechanical Engineering",
+      institution: "PACE Institute of Technology",
+      location: "Vallur, Andhra Pradesh",
+      year: "2017 – 2020",
+      grade: "CGPA 7.0",
       type: "Diploma",
-      gradient: "from-green-500 to-emerald-500"
-    }
+    },
   ];
 
   return (
-    <section className="py-20 px-6 relative overflow-hidden">
-      {/* 3D Floating 5 Elements */}
-      <div className="absolute top-10 left-10 w-20 h-20 rounded-full bg-primary/20 floating-animation glow-effect"></div>
-      <div className="absolute bottom-10 right-10 w-24 h-24 rounded-full bg-accent/20 floating-animation perspective-3d" style={{ animationDelay: '1.5s' }}></div>
-      <div className="absolute top-1/2 left-24 w-16 h-16 rounded-full bg-secondary/20 floating-animation rotate-3d" style={{ animationDelay: '3s' }}></div>
-      <div className="absolute top-1/4 right-24 w-14 h-14 rounded-full bg-muted/30 floating-animation" style={{ animationDelay: '2s' }}></div>
-      <div className="absolute bottom-1/4 left-1/2 w-12 h-12 rounded-full bg-primary/10 floating-animation" style={{ animationDelay: '2.7s' }}></div>
+    <section id="education" className="py-24 px-6 relative overflow-hidden section-mesh">
+      <div className="absolute inset-0 grid-overlay opacity-40 pointer-events-none" />
 
-      <div className="container mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-          <span className="gradient-text">Education</span>
-        </h2>
-        
-        <div className="max-w-4xl mx-auto space-y-8">
+      <div className="container mx-auto relative z-10">
+        <Reveal variant="blur">
+          <div className="text-center mb-16 max-w-2xl mx-auto">
+            <p className="section-kicker">Foundation</p>
+            <h2 className="section-heading text-4xl md:text-5xl font-bold">
+              <span className="gradient-text">Education</span>
+            </h2>
+          </div>
+        </Reveal>
+
+        <div className="max-w-4xl mx-auto grid gap-5">
           {education.map((edu, index) => (
-            <Card 
-              key={index}
-              className="card-shadow border-primary/20 hover:border-primary/40 smooth-transition scale-on-hover bg-card/50 backdrop-blur-sm group"
-              style={{ animationDelay: `${index * 0.2}s` }}
-            >
-              <CardHeader>
-                <div className="flex items-start justify-between flex-wrap gap-4">
+            <Reveal key={index} variant={index % 2 === 0 ? "left" : "right"} delay={index * 100}>
+              <TiltCard>
+                <article className="card-futuristic holo-edge rounded-2xl p-6 md:p-7 flex flex-col sm:flex-row sm:items-center gap-5 justify-between group">
                   <div className="flex items-start gap-4">
-                    <div className={`w-12 h-12 rounded-lg bg-gradient-to-r ${edu.gradient} flex items-center justify-center group-hover:scale-110 smooth-transition`}>
-                      <GraduationCap className="h-6 w-6 text-white" />
+                    <div className="w-12 h-12 rounded-xl bg-primary/15 text-primary flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                      <GraduationCap className="h-6 w-6" />
                     </div>
-                    
                     <div>
-                      <CardTitle className="text-xl mb-2">{edu.degree}</CardTitle>
-                      <p className="text-primary font-semibold mb-2">{edu.institution}</p>
-                      
-                      <div className="flex flex-wrap gap-4 text-muted-foreground text-sm">
-                        <div className="flex items-center gap-2">
-                          <Calendar className="h-4 w-4" />
-                          <span>{edu.year}</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <MapPin className="h-4 w-4" />
-                          <span>{edu.location}</span>
-                        </div>
+                      <h3 className="font-display text-xl font-bold mb-1">{edu.degree}</h3>
+                      <p className="text-primary font-medium mb-2">{edu.institution}</p>
+                      <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
+                        <span className="inline-flex items-center gap-1.5">
+                          <Calendar className="h-3.5 w-3.5" />
+                          {edu.year}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin className="h-3.5 w-3.5" />
+                          {edu.location}
+                        </span>
                       </div>
                     </div>
                   </div>
-                  
-                  <div className="flex flex-col gap-2">
-                    <Badge variant="outline" className="w-fit">
-                      {edu.type}
-                    </Badge>
-                    <Badge variant="secondary" className="w-fit bg-primary/20 text-primary">
-                      Grade: {edu.grade}
-                    </Badge>
+                  <div className="flex sm:flex-col gap-2 sm:items-end">
+                    <Badge variant="outline" className="chip-pop w-fit">{edu.type}</Badge>
+                    <Badge className="bg-primary/15 text-primary border-primary/25 chip-pop w-fit">{edu.grade}</Badge>
+                  </div>
+                </article>
+              </TiltCard>
+            </Reveal>
+          ))}
+
+          <Reveal variant="up" delay={220}>
+            <TiltCard>
+              <article className="card-futuristic holo-edge rounded-2xl p-6 md:p-7 flex flex-col sm:flex-row sm:items-center gap-5 justify-between group">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-accent/15 text-accent flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                    <Award className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-xl font-bold mb-1">Java Full Stack Development</h3>
+                    <p className="text-primary font-medium mb-2">JSpiders</p>
+                    <span className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+                      <Calendar className="h-3.5 w-3.5" />
+                      2024
+                    </span>
                   </div>
                 </div>
-              </CardHeader>
-            </Card>
-          ))}
+                <Badge variant="outline" className="chip-pop w-fit">Certification</Badge>
+              </article>
+            </TiltCard>
+          </Reveal>
         </div>
       </div>
     </section>
